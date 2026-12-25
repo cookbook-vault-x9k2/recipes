@@ -5,7 +5,7 @@ const KINDS = [
   ["png", (b) => b.subarray(1, 4).toString() === "PNG"],
   ["webp", (b) => b.subarray(0, 4).toString() === "RIFF" && b.subarray(8, 12).toString() === "WEBP"],
 ];
-const END = Date.now() + 9 * 60_000;
+const END = Date.now() + 7 * 60_000;
 const OUT = "rehost/result.json";
 const done = existsSync(OUT) ? JSON.parse(readFileSync(OUT, "utf8")).filter((d) => d.ok) : [];
 const have = new Set(done.map((d) => d.url));
@@ -14,7 +14,7 @@ const why = {};
 async function one({ slug, url, name }) {
   const t0 = Date.now();
   try {
-    const res = await fetch(url, { signal: AbortSignal.timeout(25_000) });
+    const res = await fetch(url, { signal: AbortSignal.timeout(20_000) });
     if (!res.ok) return void (why[url] = `the site answered ${res.status}`);
     const bytes = Buffer.from(await res.arrayBuffer());
     const ext = KINDS.find(([, is]) => is(bytes))?.[0];
@@ -38,3 +38,4 @@ while (todo.length && Date.now() < END) {
 }
 writeFileSync(OUT, JSON.stringify([...done, ...todo.map((t) => ({ ...t, ok: false, why: why[t.url] ?? "not reached" }))], null, 1) + "\n");
 console.log(`${done.length} saved, ${todo.length} not.`);
+// second pass
