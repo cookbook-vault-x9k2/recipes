@@ -3,7 +3,7 @@
 name: Re-host photos
 on:
   push:
-    paths: ["rehost/list.json"]
+    paths: ["rehost/rehost.mjs"]
 permissions:
   contents: write
 jobs:
