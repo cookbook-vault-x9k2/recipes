@@ -1121,35 +1121,35 @@
   "url": "https://files.catbox.moe/oq59wd.jpg",
   "name": "step-05",
   "ok": false,
-  "why": "fetch failed UND_ERR_CONNECT_TIMEOUT"
+  "why": "the site answered 404"
  },
  {
   "slug": "fresh-tomato-basil-pasta-with-ricotta",
   "url": "https://files.catbox.moe/lyhxni.jpg",
   "name": "step-06",
   "ok": false,
-  "why": "fetch failed UND_ERR_CONNECT_TIMEOUT"
+  "why": "the site answered 404"
  },
  {
   "slug": "fresh-tomato-basil-pasta-with-ricotta",
   "url": "https://files.catbox.moe/bkh6i3.jpg",
   "name": "step-07",
   "ok": false,
-  "why": "fetch failed UND_ERR_CONNECT_TIMEOUT"
+  "why": "the site answered 404"
  },
  {
   "slug": "fresh-tomato-basil-pasta-with-ricotta",
   "url": "https://files.catbox.moe/7i7uex.jpg",
   "name": "step-08",
   "ok": false,
-  "why": "fetch failed UND_ERR_CONNECT_TIMEOUT"
+  "why": "the site answered 404"
  },
  {
   "slug": "fresh-tomato-basil-pasta-with-ricotta",
   "url": "https://files.catbox.moe/kppn8k.jpg",
   "name": "step-09",
   "ok": false,
-  "why": "fetch failed UND_ERR_CONNECT_TIMEOUT"
+  "why": "no answer in 25 s"
  },
  {
   "slug": "fresh-tomato-basil-pasta-with-ricotta",
