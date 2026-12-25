@@ -5,7 +5,7 @@ const KINDS = [
   ["png", (b) => b.subarray(1, 4).toString() === "PNG"],
   ["webp", (b) => b.subarray(0, 4).toString() === "RIFF" && b.subarray(8, 12).toString() === "WEBP"],
 ];
-const END = Date.now() + 7 * 60_000;
+const END = Date.now() + 4 * 60_000;
 const OUT = "rehost/result.json";
 const done = existsSync(OUT) ? JSON.parse(readFileSync(OUT, "utf8")).filter((d) => d.ok) : [];
 const have = new Set(done.map((d) => d.url));
@@ -31,7 +31,7 @@ async function one({ slug, url, name }) {
 }
 while (todo.length && Date.now() < END) {
   const q = [...todo];
-  await Promise.all(Array.from({ length: 3 }, async () => { for (let t; Date.now() < END && (t = q.shift()); ) await one(t); }));
+  await Promise.all(Array.from({ length: 1 }, async () => { for (let t; Date.now() < END && (t = q.shift()); ) await one(t); }));
   const ok = new Set(done.map((d) => d.url));
   todo = todo.filter((t) => !ok.has(t.url));
   if (todo.length) await new Promise((r) => setTimeout(r, 5000));
@@ -39,3 +39,4 @@ while (todo.length && Date.now() < END) {
 writeFileSync(OUT, JSON.stringify([...done, ...todo.map((t) => ({ ...t, ok: false, why: why[t.url] ?? "not reached" }))], null, 1) + "\n");
 console.log(`${done.length} saved, ${todo.length} not.`);
 // second pass
+// third pass
