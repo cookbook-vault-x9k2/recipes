@@ -1,0 +1,20 @@
+# One-time: copy every recipe photo that lives somewhere else into this
+# repository, so none of them can expire. Runs when rehost/list.json is pushed.
+name: Re-host photos
+on:
+  push:
+    paths: ["rehost/list.json"]
+permissions:
+  contents: write
+jobs:
+  rehost:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: node rehost/rehost.mjs
+      - run: |
+          git config user.name Galley
+          git config user.email galley@users.noreply.github.com
+          git add photos rehost/result.json
+          git commit -q -m "Re-host recipe photos" && git push -q
